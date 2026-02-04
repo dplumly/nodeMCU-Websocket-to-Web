@@ -1,0 +1,16 @@
+{
+  "name": "nodemcutowebwebsockets",
+  "version": "1.0.0",
+  "description": "This project demonstrates how to use a **NodeMCU / ESP8266** as a physical input device (buttons, sensors, etc.) that talks to a **cloud-hosted web app**, similar to how a Teensy talks to a local app over Serial.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ws": "^8.19.0"
+  }
+}

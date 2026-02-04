@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NodeMCU WebSocket Input</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    .state {
+      font-size: 48px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>NodeMCU Input (Real-Time)</h1>
+<div class="state" id="state">Waiting…</div>
+
+<script>
+  const socket = new WebSocket("wss://nodemcu-websocket-to-web.fly.dev");
+
+  socket.onopen = () => {
+    console.log("WebSocket connected");
+  };
+
+  socket.onmessage = (event) => {
+    console.log("Message:", event.data);
+    document.getElementById("state").textContent = event.data;
+  };
+
+  socket.onclose = () => {
+    console.log("WebSocket disconnected");
+  };
+</script>
+
+</body>
+</html>
